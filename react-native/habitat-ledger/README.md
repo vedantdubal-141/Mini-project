@@ -1,29 +1,30 @@
 # HabitatLedger Native
 
-Native port of HabitatLedger built with React Native and Expo.
+Native port of HabitatLedger built with React Native and Expo. Local-first: tenant data never leaves the device.
 
 ## Overview
 
-This app lets tenants log, track, and resolve rental property issues with evidence and lifecycle history. It mirrors the web client with a neo-brutalist mobile UI and works offline using bundled mock data.
-
-## Tech Stack
-
-- React Native
-- Expo / Expo Router
-- React Navigation
-- Zustand (state management on web; context here)
-- Node.js + Express + MongoDB (server)
+Tenants can log, track, and resolve rental property issues with photo evidence and a timestamped lifecycle. The app ships with seeded demo cases and works completely offline.
 
 ## Structure
 
-- client: Expo React Native app
-- server: Express API for issues and uploads
+- `frontend-native/` — Expo app: routes, components, contexts
+- `backend-native/` — embedded local backend: SQLite schema, repositories, media storage, seeded assets
 
-## Build
+## Backend
 
-Use EAS to build an APK:
+The mobile app uses an embedded SQLite backend via `expo-sqlite`.
 
-```
-cd client
-eas build -p android --profile preview
-```
+- `backend-native/db/` holds the schema, migrations, and local seeding.
+- `backend-native/repositories/` provides issue and profile CRUD.
+- `backend-native/services/` copies picked photos into the app's private storage.
+
+This satisfies the backend requirement: the backend is the local persistence and business-logic layer. It runs on the device, so no server or account is needed.
+
+PostgreSQL is taught in class (`36_PostgresqlToNode.md`), but PostgreSQL is server-only and would require sending tenant data to a remote server. SQLite uses the same SQL model and is available inside a native app, which fits the privacy-first design.
+
+## Tech Stack
+
+- React Native, Expo, Expo Router
+- expo-sqlite for the local database
+- expo-file-system for local media

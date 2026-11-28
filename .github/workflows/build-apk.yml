@@ -4,7 +4,8 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'react-native/habitat-ledger/client/**'
+      - 'react-native/habitat-ledger/frontend-native/**'
+      - 'react-native/habitat-ledger/backend-native/**'
   workflow_dispatch:
 
 jobs:
@@ -33,19 +34,19 @@ jobs:
           $SDK/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install dependencies
-        working-directory: react-native/habitat-ledger/client
+        working-directory: react-native/habitat-ledger/frontend-native
         run: npm install
 
       - name: Generate native Android project
-        working-directory: react-native/habitat-ledger/client
+        working-directory: react-native/habitat-ledger/frontend-native
         run: npx expo prebuild --platform android --clean
 
       - name: Build release APK
-        working-directory: react-native/habitat-ledger/client/android
+        working-directory: react-native/habitat-ledger/frontend-native/android
         run: ./gradlew assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: habitat-ledger-release
-          path: react-native/habitat-ledger/client/android/app/build/outputs/apk/release/*.apk
+          path: react-native/habitat-ledger/frontend-native/android/app/build/outputs/apk/release/*.apk
