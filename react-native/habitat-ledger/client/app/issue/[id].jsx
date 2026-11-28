@@ -6,13 +6,13 @@ import {
   ScrollView,
   Pressable,
   Alert,
-  Image,
   Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import BrutalCard from '../../components/BrutalCard';
 import BrutalButton from '../../components/BrutalButton';
 import CloseIssueModal from '../../components/CloseIssueModal';
+import MediaGrid from '../../components/MediaGrid';
 import { CATEGORIES, SEVERITIES, STATUSES } from '../../constants/categories';
 import { BrutalTheme } from '../../constants/brutalTheme';
 import { useIssues } from '../../context/IssueContext';
@@ -188,13 +188,7 @@ export default function IssueDetailScreen() {
         {issue.media && issue.media.length > 0 && (
           <BrutalCard style={styles.sectionCard}>
             <Text style={styles.sectionLabel}>PHOTO EVIDENCE ({issue.media.length})</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.mediaScroll}>
-              {issue.media.map((item, idx) => (
-                <View key={item.id || idx} style={styles.mediaItem}>
-                  <Image source={{ uri: item.url }} style={styles.mediaImage} resizeMode="cover" />
-                </View>
-              ))}
-            </ScrollView>
+            <MediaGrid media={issue.media} size="detail" />
           </BrutalCard>
         )}
 

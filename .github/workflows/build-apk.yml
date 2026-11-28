@@ -40,12 +40,12 @@ jobs:
         working-directory: react-native/habitat-ledger/client
         run: npx expo prebuild --platform android --clean
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: react-native/habitat-ledger/client/android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: habitat-ledger-debug
-          path: react-native/habitat-ledger/client/android/app/build/outputs/apk/debug/*.apk
+          name: habitat-ledger-release
+          path: react-native/habitat-ledger/client/android/app/build/outputs/apk/release/*.apk

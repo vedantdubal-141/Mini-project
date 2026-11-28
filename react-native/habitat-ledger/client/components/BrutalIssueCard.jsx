@@ -5,6 +5,7 @@ import { CATEGORIES, SEVERITIES, STATUSES } from '../constants/categories';
 import { BrutalTheme } from '../constants/brutalTheme';
 import { useIssues } from '../context/IssueContext';
 import CategoryIcon from './CategoryIcon';
+import MediaGrid from './MediaGrid';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function BrutalIssueCard({ issue }) {
@@ -119,6 +120,8 @@ export default function BrutalIssueCard({ issue }) {
           ) : null}
         </View>
       </View>
+
+      <MediaGrid media={issue.media} />
 
       {/* Divider */}
       <View style={styles.dashedDivider} />

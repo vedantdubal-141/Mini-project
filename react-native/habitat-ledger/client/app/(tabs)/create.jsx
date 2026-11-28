@@ -7,7 +7,6 @@ import {
   TextInput,
   Pressable,
   Alert,
-  Image,
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -15,6 +14,7 @@ import { useIsFocused } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
 import BrutalCard from '../../components/BrutalCard';
 import BrutalButton from '../../components/BrutalButton';
+import MediaGrid from '../../components/MediaGrid';
 import CategoryIcon from '../../components/CategoryIcon';
 import { CATEGORIES, SEVERITIES } from '../../constants/categories';
 import { BrutalTheme } from '../../constants/brutalTheme';
@@ -287,25 +287,7 @@ export default function CreateIssueScreen() {
             </BrutalButton>
           </View>
 
-          {media.length > 0 && (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.mediaThumbScroll}
-            >
-              {media.map((item) => (
-                <View key={item.id} style={styles.thumbWrapper}>
-                  <Image source={{ uri: item.url }} style={styles.thumbImage} />
-                  <Pressable
-                    style={styles.thumbRemove}
-                    onPress={() => removeMedia(item.id)}
-                  >
-                    <Ionicons name="close" size={12} color="#fff" />
-                  </Pressable>
-                </View>
-              ))}
-            </ScrollView>
-          )}
+          <MediaGrid media={media} onRemove={removeMedia} />
         </BrutalCard>
 
         {/* ── Submit Button (Yellow 3D Button) ── */}

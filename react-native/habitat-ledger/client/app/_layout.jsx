@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { ThemeProvider, DefaultTheme } from '@react-navigation/native';
 import { IssueProvider } from '../context/IssueContext';
+import { ProfileProvider } from '../context/ProfileContext';
 import { BrutalTheme } from '../constants/brutalTheme';
 
 const BrutalNavigationTheme = {
@@ -23,6 +24,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={styles.container}>
       <View style={styles.canvasBackground}>
         <StatusBar style="dark" />
+        <ProfileProvider>
         <IssueProvider>
           <ThemeProvider value={BrutalNavigationTheme}>
             <Stack
@@ -34,6 +36,7 @@ export default function RootLayout() {
               }}
             >
               <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="profile" />
               <Stack.Screen
                 name="issue/[id]"
                 options={{
@@ -44,6 +47,7 @@ export default function RootLayout() {
             </Stack>
           </ThemeProvider>
         </IssueProvider>
+        </ProfileProvider>
       </View>
     </GestureHandlerRootView>
   );

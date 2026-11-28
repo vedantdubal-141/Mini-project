@@ -2,28 +2,30 @@ import React from 'react';
 import { StyleSheet, Text, View, Pressable, Platform } from 'react-native';
 import { BrutalTheme } from '../constants/brutalTheme';
 import { useIssues } from '../context/IssueContext';
+import { useProfile } from '../context/ProfileContext';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
 export default function TenantHeader() {
   const router = useRouter();
   const { issues } = useIssues();
+  const { profile } = useProfile();
 
   const isWeb = Platform.OS === 'web';
 
   return (
     <View style={styles.container}>
       {/* Left: Avatar & Tenant Details */}
-      <View style={styles.leftRow}>
+      <Pressable style={styles.leftRow} onPress={() => router.push('/profile')}>
         <View style={styles.avatarCircle}>
           <Ionicons name="business-outline" size={22} color="#000000" />
         </View>
 
         <View style={styles.infoCol}>
-          <Text style={styles.titleText}>Unit 4B · Tenant</Text>
+          <Text style={styles.titleText}>{profile.unit} · Tenant</Text>
           <Text style={styles.subtitleText}>HabitatLedger Audit</Text>
         </View>
-      </View>
+      </Pressable>
 
       {/* Right: Star Badge & Action */}
       <View style={styles.rightRow}>
@@ -44,7 +46,7 @@ export default function TenantHeader() {
             styles.pencilBtn,
             isWeb && { boxShadow: '2px 2px 0px #000000', cursor: 'pointer' },
           ]}
-          onPress={() => router.push('/create')}
+          onPress={() => router.push('/profile')}
         >
           <Ionicons name="pencil" size={14} color="#000" />
         </Pressable>

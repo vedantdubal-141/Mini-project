@@ -13,7 +13,10 @@ export const MOCK_ISSUES = [
     closedAt: null,
     closureNote: null,
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'water-1', url: 'https://habitatledger-api.onrender.com/uploads/water/Water-leakage_1.jpg', type: 'image' },
+      { id: 'water-2', url: 'https://habitatledger-api.onrender.com/uploads/water/Water-leakage_2.jpeg', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-001-01', type: 'created', timestamp: '2026-04-20T09:15:00.000Z', note: 'Issue reported' },
     ],
@@ -32,7 +35,10 @@ export const MOCK_ISSUES = [
     closedAt: null,
     closureNote: null,
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'electrical-1', url: 'https://habitatledger-api.onrender.com/uploads/electrical/electrical_1.jpg', type: 'image' },
+      { id: 'electrical-2', url: 'https://habitatledger-api.onrender.com/uploads/electrical/electrical_2.jpg', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-002-01', type: 'created', timestamp: '2026-04-22T19:30:00.000Z', note: 'Issue reported' },
       { id: 'evt-002-02', type: 'status_changed', timestamp: '2026-04-23T10:00:00.000Z', note: 'Landlord notified, electrician scheduled', status: 'in_progress' },
@@ -52,7 +58,9 @@ export const MOCK_ISSUES = [
     closedAt: null,
     closureNote: null,
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'hvac-1', url: 'https://habitatledger-api.onrender.com/uploads/hvac/broken_AC.jpeg', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-003-01', type: 'created', timestamp: '2026-04-24T07:45:00.000Z', note: 'Issue reported' },
     ],
@@ -71,7 +79,10 @@ export const MOCK_ISSUES = [
     closedAt: null,
     closureNote: null,
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'pest-1', url: 'https://habitatledger-api.onrender.com/uploads/pest/pest_1.jpg', type: 'image' },
+      { id: 'pest-2', url: 'https://habitatledger-api.onrender.com/uploads/pest/weevels_2.jpg', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-004-01', type: 'created', timestamp: '2026-04-23T08:20:00.000Z', note: 'Issue reported' },
     ],
@@ -90,7 +101,10 @@ export const MOCK_ISSUES = [
     closedAt: '2026-04-18T11:30:00.000Z',
     closureNote: "Contractor confirmed surface-level settling crack. Filled with compound, sanded, and painted. No structural concern identified.",
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'structural-1', url: 'https://habitatledger-api.onrender.com/uploads/structural/structural_2.jpeg', type: 'image' },
+      { id: 'structural-2', url: 'https://habitatledger-api.onrender.com/uploads/structural/structural_issue_1.png', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-005-01', type: 'created', timestamp: '2026-04-10T14:00:00.000Z', note: 'Issue reported' },
       { id: 'evt-005-02', type: 'status_changed', timestamp: '2026-04-12T09:00:00.000Z', note: 'Contractor visit scheduled', status: 'in_progress' },
@@ -111,7 +125,10 @@ export const MOCK_ISSUES = [
     closedAt: null,
     closureNote: null,
     closureProof: [],
-    media: [],
+    media: [
+      { id: 'security-1', url: 'https://habitatledger-api.onrender.com/uploads/security/broken-fire-alarm-on-a-wall.jpg', type: 'image' },
+      { id: 'security-2', url: 'https://habitatledger-api.onrender.com/uploads/security/broken-home-alarm-system-destroyed-1.webp', type: 'image' },
+    ],
     timeline: [
       { id: 'evt-006-01', type: 'created', timestamp: '2026-04-25T22:10:00.000Z', note: 'Issue reported' },
       { id: 'evt-006-02', type: 'status_changed', timestamp: '2026-04-26T09:00:00.000Z', note: 'Reported to building management', status: 'in_progress' },
